@@ -1,0 +1,20 @@
+[
+  {
+    "symbol": "BTCUSDT",
+    "basePrice": "66420.50",
+    "priceChangePercent24h": "2.4",
+    "volatility": "0.0002"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "basePrice": "3150.00",
+    "priceChangePercent24h": "-1.1",
+    "volatility": "0.00025"
+  },
+  {
+    "symbol": "USDCUSDT",
+    "basePrice": "1.00",
+    "priceChangePercent24h": "0.0",
+    "volatility": "0.0"
+  }
+]

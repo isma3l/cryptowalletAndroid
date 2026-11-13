@@ -7,4 +7,28 @@
     <string name="login_terms">By continuing you accept the Terms and Privacy Policy</string>
     <string name="login_signing_in">Signing in</string>
     <string name="login_error">Couldn\'t sign in. Please try again.</string>
+
+    <string name="home_network_testnet">Testnet</string>
+    <string name="home_network_mainnet">Mainnet</string>
+    <string name="common_soon">Soon</string>
+    <string name="home_empty_title">Add your first wallet</string>
+    <string name="home_empty_body">Connect a wallet or paste an address to see balances and activity. Coinly never holds your keys.</string>
+    <string name="home_add_wallet">Add wallet</string>
+    <string name="home_try_demo">Try demo account</string>
+    <string name="home_markets">Markets</string>
+    <string name="home_markets_live">Live</string>
+    <string name="home_markets_updated">Updated %1$s</string>
+
+    <string name="market_row_description">%1$s, %2$s, %3$s, %4$s</string>
+
+    <string name="avatar_description">Signed in as %1$s</string>
+
+    <string name="change_up">up %1$s</string>
+    <string name="change_down">down %1$s</string>
+    <string name="change_flat">unchanged, %1$s</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_markets">Markets</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
 </resources>

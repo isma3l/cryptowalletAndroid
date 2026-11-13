@@ -1,0 +1,16 @@
+package com.verityapps.cryptowalletapp.di
+
+import com.verityapps.cryptowalletapp.data.remote.market.BinanceMarketRemoteDataSource
+import com.verityapps.cryptowalletapp.data.remote.market.MarketRemoteDataSource
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RemoteModule {
+
+    @Binds
+    abstract fun bindMarketRemoteDataSource(impl: BinanceMarketRemoteDataSource): MarketRemoteDataSource
+}

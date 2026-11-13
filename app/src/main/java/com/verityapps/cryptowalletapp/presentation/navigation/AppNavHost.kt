@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.verityapps.cryptowalletapp.presentation.home.HomeScreen
 import com.verityapps.cryptowalletapp.presentation.login.LoginScreen
 
 @Composable
@@ -21,7 +22,16 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.background),
     ) {
         composable<LoginRoute> {
-            LoginScreen(onSignedIn = {})
+            LoginScreen(
+                onSignedIn = {
+                    navController.navigate(HomeRoute) {
+                        popUpTo(LoginRoute) { inclusive = true }
+                    }
+                },
+            )
+        }
+        composable<HomeRoute> {
+            HomeScreen(onOpenCoin = {})
         }
     }
 }
