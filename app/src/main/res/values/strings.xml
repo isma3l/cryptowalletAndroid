@@ -1,3 +1,10 @@
 <resources>
-    <string name="app_name">CryptoWalletApp</string>
+    <string name="app_name">Coinly</string>
+
+    <string name="login_subtitle">Track your crypto and practice trading, no real money involved.</string>
+    <string name="login_continue_google">Continue with Google</string>
+    <string name="login_continue_facebook">Continue with Facebook</string>
+    <string name="login_terms">By continuing you accept the Terms and Privacy Policy</string>
+    <string name="login_signing_in">Signing in</string>
+    <string name="login_error">Couldn\'t sign in. Please try again.</string>
 </resources>

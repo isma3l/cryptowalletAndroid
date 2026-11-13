@@ -1,0 +1,3 @@
+# Copy to local.properties and fill in. Only needed for the sepolia flavor.
+ALCHEMY_API_KEY=
+ETHERSCAN_API_KEY=

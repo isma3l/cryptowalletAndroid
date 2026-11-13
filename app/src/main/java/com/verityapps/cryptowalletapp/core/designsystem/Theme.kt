@@ -1,80 +1,57 @@
 package com.verityapps.cryptowalletapp.core.designsystem
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 
-private val DarkColorScheme = darkColorScheme(
-    primary = CryptoGreen,
-    onPrimary = DarkBackground,
-    primaryContainer = CryptoGreenDark,
-    onPrimaryContainer = DarkOnBackground,
-
-    secondary = CryptoBlue,
-    onSecondary = DarkBackground,
-    secondaryContainer = CryptoBlueDark,
-    onSecondaryContainer = DarkOnBackground,
-
-    background = DarkBackground,
-    onBackground = DarkOnBackground,
-
-    surface = DarkSurface,
-    onSurface = DarkOnSurface,
-
-    surfaceVariant = DarkSurfaceVariant,
-    onSurfaceVariant = DarkOnSurfaceVariant,
-
-    outline = DarkOutline,
-
-    error = NegativeRed,
-    onError = DarkBackground,
-    errorContainer = DarkErrorContainer,
-    onErrorContainer = DarkOnErrorContainer
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = CryptoGreenDark,
-    onPrimary = LightSurface,
-    primaryContainer = CryptoGreenLight,
-    onPrimaryContainer = LightOnBackground,
-
-    secondary = CryptoBlueDark,
-    onSecondary = LightSurface,
-    secondaryContainer = CryptoBlueLight,
-    onSecondaryContainer = LightOnBackground,
-
-    background = LightBackground,
-    onBackground = LightOnBackground,
-
-    surface = LightSurface,
-    onSurface = LightOnSurface,
-
-    surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = LightOnSurfaceVariant,
-
-    outline = LightOutline,
-
-    error = NegativeRed,
-    onError = LightSurface,
-    errorContainer = LightErrorContainer,
-    onErrorContainer = LightOnErrorContainer
+private val CoinlyColorScheme = darkColorScheme(
+    primary = Primary,
+    onPrimary = OnPrimary,
+    primaryContainer = PrimaryContainer,
+    onPrimaryContainer = OnPrimaryContainer,
+    secondary = Secondary,
+    onSecondary = OnSecondary,
+    secondaryContainer = SecondaryContainer,
+    onSecondaryContainer = OnSecondaryContainer,
+    background = Surface,
+    onBackground = OnSurface,
+    surface = Surface,
+    onSurface = OnSurface,
+    surfaceVariant = SurfaceContainerHighest,
+    onSurfaceVariant = OnSurfaceVariant,
+    surfaceContainerLowest = SurfaceContainerLowest,
+    surfaceContainerLow = SurfaceContainerLow,
+    surfaceContainer = SurfaceContainer,
+    surfaceContainerHigh = SurfaceContainerHigh,
+    surfaceContainerHighest = SurfaceContainerHighest,
+    inverseSurface = InverseSurface,
+    inverseOnSurface = InverseOnSurface,
+    outline = Outline,
+    outlineVariant = OutlineVariant,
+    error = Error,
+    onError = OnError,
+    errorContainer = ErrorContainer,
+    onErrorContainer = OnErrorContainer,
 )
 
 @Composable
-fun CryptoWalletTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
-) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) {
-            DarkColorScheme
-        } else {
-            LightColorScheme
-        },
-        typography = CryptoWalletTypography,
-        shapes = CryptoWalletShapes,
-        content = content
-    )
+fun CoinlyTheme(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalExtendedColors provides CoinlyExtendedColors) {
+        MaterialTheme(
+            colorScheme = CoinlyColorScheme,
+            typography = Typography(),
+            shapes = CoinlyShapes,
+            content = content,
+        )
+    }
+}
+
+object CoinlyTheme {
+    val extendedColors: ExtendedColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalExtendedColors.current
 }
