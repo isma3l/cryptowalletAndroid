@@ -21,6 +21,23 @@
 
     <string name="market_row_description">%1$s, %2$s, %3$s, %4$s</string>
 
+    <string name="demo_error">Couldn\'t start the demo account. Please try again.</string>
+
+    <string name="add_wallet_title">Add a wallet</string>
+    <string name="add_wallet_body">Only your public address is used. Your keys stay in your wallet.</string>
+    <string name="add_wallet_connect_title">Connect a wallet</string>
+    <string name="add_wallet_connect_subtitle">MetaMask, Trust Wallet and more</string>
+    <string name="add_wallet_or_paste">or paste an address</string>
+    <string name="add_wallet_address_label">Wallet address</string>
+    <string name="add_wallet_address_helper">Read-only. Sepolia testnet address starting with 0x</string>
+    <string name="add_wallet_paste">Paste address</string>
+    <string name="add_wallet_add_address">Add address</string>
+    <string name="add_wallet_error_empty">Enter a wallet address</string>
+    <string name="add_wallet_error_prefix">The address must start with 0x</string>
+    <string name="add_wallet_error_characters">Only 0–9 and a–f are allowed after 0x</string>
+    <string name="add_wallet_error_length">The address must have 40 characters after 0x</string>
+    <string name="add_wallet_error_generic">Couldn\'t add the wallet. Please try again.</string>
+
     <string name="avatar_description">Signed in as %1$s</string>
 
     <string name="change_up">up %1$s</string>

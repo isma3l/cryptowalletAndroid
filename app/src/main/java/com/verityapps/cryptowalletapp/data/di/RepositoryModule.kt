@@ -1,7 +1,9 @@
 package com.verityapps.cryptowalletapp.data.di
 
 import com.verityapps.cryptowalletapp.data.repository.MarketRepositoryImpl
+import com.verityapps.cryptowalletapp.data.repository.WalletRepositoryImpl
 import com.verityapps.cryptowalletapp.domain.repository.MarketRepository
+import com.verityapps.cryptowalletapp.domain.repository.WalletRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -13,4 +15,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindMarketRepository(impl: MarketRepositoryImpl): MarketRepository
+
+    @Binds
+    abstract fun bindWalletRepository(impl: WalletRepositoryImpl): WalletRepository
 }

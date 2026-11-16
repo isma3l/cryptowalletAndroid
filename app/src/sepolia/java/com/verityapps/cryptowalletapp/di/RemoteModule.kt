@@ -1,5 +1,7 @@
 package com.verityapps.cryptowalletapp.di
 
+import com.verityapps.cryptowalletapp.data.remote.demo.DemoAccountDataSource
+import com.verityapps.cryptowalletapp.data.remote.demo.SepoliaDemoAccountDataSource
 import com.verityapps.cryptowalletapp.data.remote.market.BinanceMarketRemoteDataSource
 import com.verityapps.cryptowalletapp.data.remote.market.MarketRemoteDataSource
 import dagger.Binds
@@ -13,4 +15,7 @@ abstract class RemoteModule {
 
     @Binds
     abstract fun bindMarketRemoteDataSource(impl: BinanceMarketRemoteDataSource): MarketRemoteDataSource
+
+    @Binds
+    abstract fun bindDemoAccountDataSource(impl: SepoliaDemoAccountDataSource): DemoAccountDataSource
 }

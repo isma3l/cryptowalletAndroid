@@ -6,18 +6,28 @@ import com.verityapps.cryptowalletapp.domain.model.Coin
 import com.verityapps.cryptowalletapp.domain.model.MarketCoin
 import com.verityapps.cryptowalletapp.domain.model.MarketOverview
 import com.verityapps.cryptowalletapp.domain.model.User
+import com.verityapps.cryptowalletapp.domain.model.Wallet
+import com.verityapps.cryptowalletapp.domain.model.WalletType
 import com.verityapps.cryptowalletapp.domain.usecase.auth.ObserveCurrentUserUseCase
 import com.verityapps.cryptowalletapp.domain.usecase.market.ObserveMarketOverviewUseCase
+import com.verityapps.cryptowalletapp.domain.usecase.wallet.ObserveActiveWalletUseCase
+import com.verityapps.cryptowalletapp.domain.usecase.wallet.StartDemoAccountUseCase
+import com.verityapps.cryptowalletapp.R
 import com.verityapps.cryptowalletapp.presentation.common.Trend
 import com.verityapps.cryptowalletapp.testutil.MainDispatcherRule
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import java.io.IOException
 import java.math.BigDecimal
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -34,7 +44,13 @@ class HomeViewModelTest {
         every { this@mockk.invoke() } returns overview
     }
 
-    private fun viewModel() = HomeViewModel(observeUser, observeMarkets)
+    private val activeWallet = MutableStateFlow<Wallet?>(null)
+    private val observeWallet: ObserveActiveWalletUseCase = mockk {
+        every { this@mockk.invoke() } returns activeWallet
+    }
+    private val startDemo: StartDemoAccountUseCase = mockk()
+
+    private fun viewModel() = HomeViewModel(observeUser, observeMarkets, observeWallet, startDemo)
 
     @Test
     fun `user is shown with an uppercase initial`() = runTest {
@@ -94,4 +110,49 @@ class HomeViewModelTest {
             sparkline = sparkline.map(::BigDecimal),
             updatedAt = Instant.EPOCH,
         )
+
+    @Test
+    fun `empty state shows until a wallet is active`() = runTest {
+        viewModel().uiState.test {
+            assertFalse(expectMostRecentItem().hasWallet)
+
+            activeWallet.value = Wallet(1, WalletType.DEMO, null, BigDecimal.TEN, Instant.EPOCH)
+            assertTrue(awaitItem().hasWallet)
+        }
+    }
+
+    @Test
+    fun `add wallet opens and closes the sheet`() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertFalse(expectMostRecentItem().isAddWalletSheetVisible)
+
+            viewModel.onEvent(HomeUiEvent.AddWalletClicked)
+            assertTrue(awaitItem().isAddWalletSheetVisible)
+
+            viewModel.onEvent(HomeUiEvent.AddWalletDismissed)
+            assertFalse(awaitItem().isAddWalletSheetVisible)
+        }
+    }
+
+    @Test
+    fun `try demo starts the demo account`() = runTest {
+        coEvery { startDemo() } returns Result.success(Wallet(1, WalletType.DEMO, null, BigDecimal.TEN, Instant.EPOCH))
+        val viewModel = viewModel()
+
+        viewModel.onEvent(HomeUiEvent.TryDemoClicked)
+
+        coVerify(exactly = 1) { startDemo() }
+    }
+
+    @Test
+    fun `demo failure shows an error`() = runTest {
+        coEvery { startDemo() } returns Result.failure(IOException())
+        val viewModel = viewModel()
+
+        viewModel.effects.test {
+            viewModel.onEvent(HomeUiEvent.TryDemoClicked)
+            assertEquals(HomeUiEffect.ShowError(R.string.demo_error), awaitItem())
+        }
+    }
 }

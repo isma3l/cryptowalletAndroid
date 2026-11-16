@@ -30,6 +30,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,8 +39,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,9 +60,11 @@ import com.verityapps.cryptowalletapp.R
 import com.verityapps.cryptowalletapp.core.designsystem.CoinlyDimens
 import com.verityapps.cryptowalletapp.core.designsystem.CoinlyTheme
 import com.verityapps.cryptowalletapp.domain.model.Coin
+import com.verityapps.cryptowalletapp.presentation.addwallet.AddWalletSheet
 import com.verityapps.cryptowalletapp.presentation.common.ChangeIndicator
 import com.verityapps.cryptowalletapp.presentation.common.CoinIcon
 import com.verityapps.cryptowalletapp.presentation.common.CoinlyBottomBar
+import com.verityapps.cryptowalletapp.presentation.common.ObserveAsEffects
 import com.verityapps.cryptowalletapp.presentation.common.SoonBadge
 import com.verityapps.cryptowalletapp.presentation.common.Sparkline
 import com.verityapps.cryptowalletapp.presentation.common.TopLevelDestination
@@ -73,22 +79,40 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val resources = LocalResources.current
+
+    ObserveAsEffects(viewModel.effects) { effect ->
+        when (effect) {
+            is HomeUiEffect.ShowError ->
+                snackbarHostState.showSnackbar(resources.getString(effect.messageRes))
+        }
+    }
 
     HomeContent(
         uiState = uiState,
+        onEvent = viewModel::onEvent,
         onOpenCoin = onOpenCoin,
+        snackbarHostState = snackbarHostState,
     )
+
+    if (uiState.isAddWalletSheetVisible) {
+        AddWalletSheet(onDismiss = { viewModel.onEvent(HomeUiEvent.AddWalletDismissed) })
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeContent(
     uiState: HomeUiState,
+    onEvent: (HomeUiEvent) -> Unit,
     onOpenCoin: (Coin) -> Unit,
     modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
@@ -117,13 +141,17 @@ fun HomeContent(
                 bottom = innerPadding.calculateBottomPadding() + 16.dp,
             ),
         ) {
-            emptyStateItems(uiState = uiState, onOpenCoin = onOpenCoin)
+            when {
+                uiState.hasWallet -> item(key = "portfolio_loading") { LoadingItem() }
+                else -> emptyStateItems(uiState = uiState, onEvent = onEvent, onOpenCoin = onOpenCoin)
+            }
         }
     }
 }
 
 private fun LazyListScope.emptyStateItems(
     uiState: HomeUiState,
+    onEvent: (HomeUiEvent) -> Unit,
     onOpenCoin: (Coin) -> Unit,
 ) {
     item(key = "network") {
@@ -131,8 +159,9 @@ private fun LazyListScope.emptyStateItems(
     }
     item(key = "empty") {
         EmptyWalletCard(
-            onAddWallet = {},
-            onTryDemo = {},
+            isStartingDemo = uiState.isStartingDemo,
+            onAddWallet = { onEvent(HomeUiEvent.AddWalletClicked) },
+            onTryDemo = { onEvent(HomeUiEvent.TryDemoClicked) },
             modifier = Modifier.padding(16.dp),
         )
     }
@@ -190,6 +219,7 @@ private fun NetworkSelector(modifier: Modifier = Modifier) {
 
 @Composable
 private fun EmptyWalletCard(
+    isStartingDemo: Boolean,
     onAddWallet: () -> Unit,
     onTryDemo: () -> Unit,
     modifier: Modifier = Modifier,
@@ -237,6 +267,7 @@ private fun EmptyWalletCard(
             Spacer(modifier = Modifier.height(24.dp))
             Button(
                 onClick = onAddWallet,
+                enabled = !isStartingDemo,
                 shape = CircleShape,
                 contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 modifier = Modifier
@@ -254,6 +285,7 @@ private fun EmptyWalletCard(
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(
                 onClick = onTryDemo,
+                enabled = !isStartingDemo,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.home_try_demo), style = MaterialTheme.typography.titleMedium)
@@ -369,8 +401,8 @@ private fun HomeContentPreview() {
                 ),
                 marketStatus = MarketStatus.Live,
             ),
+            onEvent = {},
             onOpenCoin = {},
         )
-
     }
 }
