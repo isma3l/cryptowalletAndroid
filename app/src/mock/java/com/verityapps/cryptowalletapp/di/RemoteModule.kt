@@ -6,6 +6,8 @@ import com.verityapps.cryptowalletapp.data.remote.fixture.AssetFixtureReader
 import com.verityapps.cryptowalletapp.data.remote.fixture.FixtureReader
 import com.verityapps.cryptowalletapp.data.remote.market.FakeMarketRemoteDataSource
 import com.verityapps.cryptowalletapp.data.remote.market.MarketRemoteDataSource
+import com.verityapps.cryptowalletapp.data.remote.wallet.FakeWalletRemoteDataSource
+import com.verityapps.cryptowalletapp.data.remote.wallet.WalletRemoteDataSource
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -23,4 +25,7 @@ abstract class RemoteModule {
 
     @Binds
     abstract fun bindDemoAccountDataSource(impl: FakeDemoAccountDataSource): DemoAccountDataSource
+
+    @Binds
+    abstract fun bindWalletRemoteDataSource(impl: FakeWalletRemoteDataSource): WalletRemoteDataSource
 }

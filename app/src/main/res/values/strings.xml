@@ -18,6 +18,27 @@
     <string name="home_markets">Markets</string>
     <string name="home_markets_live">Live</string>
     <string name="home_markets_updated">Updated %1$s</string>
+    <string name="home_network_sepolia">Sepolia</string>
+    <string name="home_total_balance">Total balance</string>
+    <string name="home_change_today">%1$s today</string>
+    <string name="home_simulated">Simulated</string>
+    <string name="home_action_buy">Buy</string>
+    <string name="home_action_sell">Sell</string>
+    <string name="home_action_swap">Swap</string>
+    <string name="home_action_wallets">Wallets</string>
+    <string name="home_assets">Assets</string>
+    <string name="home_recent_activity">Recent activity</string>
+    <string name="home_no_activity">No activity yet</string>
+    <string name="asset_card_description">%1$s, %2$s, %3$s, %4$s</string>
+
+    <string name="activity_bought">Bought %1$s</string>
+    <string name="activity_sold">Sold %1$s</string>
+    <string name="activity_received">Received %1$s</string>
+    <string name="activity_sent">Sent %1$s</string>
+    <string name="activity_today">Today</string>
+    <string name="activity_yesterday">Yesterday</string>
+    <string name="activity_detail">%1$s · %2$s</string>
+    <string name="activity_row_description">%1$s, %2$s, %3$s, %4$s</string>
 
     <string name="market_row_description">%1$s, %2$s, %3$s, %4$s</string>
 

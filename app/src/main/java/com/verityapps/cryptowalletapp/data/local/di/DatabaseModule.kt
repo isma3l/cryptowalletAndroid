@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.verityapps.cryptowalletapp.data.local.AppDatabase
 import com.verityapps.cryptowalletapp.data.local.dao.MarketDao
+import com.verityapps.cryptowalletapp.data.local.dao.PortfolioDao
 import com.verityapps.cryptowalletapp.data.local.dao.WalletDao
 import dagger.Module
 import dagger.Provides
@@ -26,4 +27,7 @@ object DatabaseModule {
 
     @Provides
     fun provideWalletDao(database: AppDatabase): WalletDao = database.walletDao()
+
+    @Provides
+    fun providePortfolioDao(database: AppDatabase): PortfolioDao = database.portfolioDao()
 }

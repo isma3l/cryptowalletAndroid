@@ -1,0 +1,72 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "transfers": [
+      {
+        "uniqueId": "0xa1b2c3:external",
+        "hash": "0xa1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "from": "0x6cc9397c3b38739dacbfaa68ead5f5d77ba5f455",
+        "to": "{{address}}",
+        "asset": "ETH",
+        "category": "external",
+        "rawContract": {
+          "value": "0x6f05b59d3b20000",
+          "address": null,
+          "decimal": "0x12"
+        },
+        "metadata": {
+          "blockTimestamp": "2026-10-28T09:14:36.000Z"
+        }
+      },
+      {
+        "uniqueId": "0xb2c3d4:log:12",
+        "hash": "0xb2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
+        "from": "0x6cc9397c3b38739dacbfaa68ead5f5d77ba5f455",
+        "to": "{{address}}",
+        "asset": "USDC",
+        "category": "erc20",
+        "rawContract": {
+          "value": "0xeee53a0",
+          "address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+          "decimal": "0x6"
+        },
+        "metadata": {
+          "blockTimestamp": "2026-11-02T16:40:12.000Z"
+        }
+      },
+      {
+        "uniqueId": "0xc3d4e5:external",
+        "hash": "0xc3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2",
+        "from": "{{address}}",
+        "to": "0x9f2b8e3a4c1d5e6f708192a3b4c5d6e7f8091a2b",
+        "asset": "ETH",
+        "category": "external",
+        "rawContract": {
+          "value": "0x11134247f3a4000",
+          "address": null,
+          "decimal": "0x12"
+        },
+        "metadata": {
+          "blockTimestamp": "2026-11-08T11:05:48.000Z"
+        }
+      },
+      {
+        "uniqueId": "0xd4e5f6:log:3",
+        "hash": "0xd4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3",
+        "from": "0x9f2b8e3a4c1d5e6f708192a3b4c5d6e7f8091a2b",
+        "to": "{{address}}",
+        "asset": null,
+        "category": "erc721",
+        "rawContract": {
+          "value": "0x1",
+          "address": "0x00000000000000000000000000000000000000aa",
+          "decimal": "0x0"
+        },
+        "metadata": {
+          "blockTimestamp": "2026-11-09T08:00:00.000Z"
+        }
+      }
+    ]
+  }
+}

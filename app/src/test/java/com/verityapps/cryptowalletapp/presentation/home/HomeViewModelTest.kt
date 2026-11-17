@@ -4,12 +4,17 @@ import app.cash.turbine.test
 import com.verityapps.cryptowalletapp.domain.model.AuthProvider
 import com.verityapps.cryptowalletapp.domain.model.Coin
 import com.verityapps.cryptowalletapp.domain.model.MarketCoin
+import com.verityapps.cryptowalletapp.domain.model.ActivityItem
+import com.verityapps.cryptowalletapp.domain.model.ActivityType
+import com.verityapps.cryptowalletapp.domain.model.AssetPosition
 import com.verityapps.cryptowalletapp.domain.model.MarketOverview
+import com.verityapps.cryptowalletapp.domain.model.PortfolioSummary
 import com.verityapps.cryptowalletapp.domain.model.User
 import com.verityapps.cryptowalletapp.domain.model.Wallet
 import com.verityapps.cryptowalletapp.domain.model.WalletType
 import com.verityapps.cryptowalletapp.domain.usecase.auth.ObserveCurrentUserUseCase
 import com.verityapps.cryptowalletapp.domain.usecase.market.ObserveMarketOverviewUseCase
+import com.verityapps.cryptowalletapp.domain.usecase.portfolio.ObservePortfolioSummaryUseCase
 import com.verityapps.cryptowalletapp.domain.usecase.wallet.ObserveActiveWalletUseCase
 import com.verityapps.cryptowalletapp.domain.usecase.wallet.StartDemoAccountUseCase
 import com.verityapps.cryptowalletapp.R
@@ -21,7 +26,10 @@ import io.mockk.every
 import io.mockk.mockk
 import java.io.IOException
 import java.math.BigDecimal
+import java.time.Clock
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -49,8 +57,13 @@ class HomeViewModelTest {
         every { this@mockk.invoke() } returns activeWallet
     }
     private val startDemo: StartDemoAccountUseCase = mockk()
+    private val summary = MutableStateFlow<PortfolioSummary?>(null)
+    private val observeSummary: ObservePortfolioSummaryUseCase = mockk {
+        every { this@mockk.invoke() } returns summary
+    }
+    private val clock = Clock.fixed(Instant.parse("2026-11-12T15:00:00Z"), ZoneOffset.UTC)
 
-    private fun viewModel() = HomeViewModel(observeUser, observeMarkets, observeWallet, startDemo)
+    private fun viewModel() = HomeViewModel(observeUser, observeMarkets, observeWallet, observeSummary, startDemo, clock)
 
     @Test
     fun `user is shown with an uppercase initial`() = runTest {
@@ -153,6 +166,59 @@ class HomeViewModelTest {
         viewModel.effects.test {
             viewModel.onEvent(HomeUiEvent.TryDemoClicked)
             assertEquals(HomeUiEffect.ShowError(R.string.demo_error), awaitItem())
+        }
+    }
+
+    @Test
+    fun `portfolio is formatted with balance, change, assets and activity`() = runTest {
+        val demo = Wallet(1, WalletType.DEMO, null, BigDecimal("10000"), Instant.EPOCH)
+        summary.value = PortfolioSummary(
+            wallet = demo,
+            totalUsd = BigDecimal("12481.20"),
+            change24hUsd = BigDecimal("-312.40"),
+            change24hPercent = BigDecimal("-2.44"),
+            cashUsd = BigDecimal("8412.30"),
+            assets = listOf(
+                AssetPosition(Coin.BTC, BigDecimal("0.05"), BigDecimal("3321.03"), BigDecimal("66420.50"), BigDecimal("2.4"), listOf(BigDecimal.ONE)),
+            ),
+            recentActivity = listOf(
+                ActivityItem("a", ActivityType.BUY, Coin.BTC, BigDecimal("0.05"), BigDecimal("3298.10"), Instant.parse("2026-11-12T14:25:00Z")),
+                ActivityItem("b", ActivityType.SELL, Coin.ETH, BigDecimal("0.5"), BigDecimal("1576.50"), Instant.parse("2026-11-11T13:00:00Z")),
+                ActivityItem("c", ActivityType.RECEIVE, Coin.ETH, BigDecimal("0.5"), null, Instant.parse("2026-10-28T09:14:36Z")),
+            ),
+            cachedAt = null,
+        )
+
+        viewModel().uiState.test {
+            val portfolio = expectMostRecentItem().portfolio!!
+
+            assertEquals("$12,481.20", portfolio.totalBalance)
+            assertEquals("$312.40 · 2.4%", portfolio.change)
+            assertEquals(Trend.DOWN, portfolio.changeTrend)
+            assertTrue(portfolio.isSimulated)
+            assertTrue(portfolio.canTrade)
+            assertEquals(AssetCardUi(Coin.BTC, "Bitcoin", "$3,321.03", "0.05 BTC", "2.4%", Trend.UP, listOf(1f)), portfolio.assets.single())
+
+            val (buy, sell, receive) = portfolio.activity
+            assertEquals(ActivityRowUi("a", ActivityType.BUY, "Bitcoin", "0.05 BTC", ActivityDate.Today, "-$3,298.10", isInflow = false), buy)
+            assertEquals("+$1,576.50", sell.value)
+            assertEquals(ActivityDate.Yesterday, sell.date)
+            assertTrue(sell.isInflow)
+            assertEquals("+0.5 ETH", receive.value)
+            assertEquals(ActivityDate.On(LocalDate.of(2026, 10, 28)), receive.date)
+        }
+    }
+
+    @Test
+    fun `read-only wallets are not simulated and cannot trade`() = runTest {
+        val readOnly = Wallet(2, WalletType.READ_ONLY, "0xabc", null, Instant.EPOCH)
+        summary.value = PortfolioSummary(readOnly, BigDecimal.TEN, BigDecimal.ZERO, BigDecimal.ZERO, null, emptyList(), emptyList(), null)
+
+        viewModel().uiState.test {
+            val portfolio = expectMostRecentItem().portfolio!!
+            assertFalse(portfolio.isSimulated)
+            assertFalse(portfolio.canTrade)
+            assertEquals(Trend.FLAT, portfolio.changeTrend)
         }
     }
 }

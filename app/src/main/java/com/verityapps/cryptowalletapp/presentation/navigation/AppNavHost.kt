@@ -31,7 +31,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             )
         }
         composable<HomeRoute> {
-            HomeScreen(onOpenCoin = {})
+            HomeScreen(onOpenCoin = {}, onTrade = {})
         }
     }
 }

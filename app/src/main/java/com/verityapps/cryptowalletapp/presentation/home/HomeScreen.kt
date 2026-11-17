@@ -60,6 +60,7 @@ import com.verityapps.cryptowalletapp.R
 import com.verityapps.cryptowalletapp.core.designsystem.CoinlyDimens
 import com.verityapps.cryptowalletapp.core.designsystem.CoinlyTheme
 import com.verityapps.cryptowalletapp.domain.model.Coin
+import com.verityapps.cryptowalletapp.domain.model.OrderSide
 import com.verityapps.cryptowalletapp.presentation.addwallet.AddWalletSheet
 import com.verityapps.cryptowalletapp.presentation.common.ChangeIndicator
 import com.verityapps.cryptowalletapp.presentation.common.CoinIcon
@@ -76,6 +77,7 @@ import com.verityapps.cryptowalletapp.presentation.common.describe
 @Composable
 fun HomeScreen(
     onOpenCoin: (Coin) -> Unit,
+    onTrade: (OrderSide) -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -93,6 +95,7 @@ fun HomeScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
         onOpenCoin = onOpenCoin,
+        onTrade = onTrade,
         snackbarHostState = snackbarHostState,
     )
 
@@ -107,6 +110,7 @@ fun HomeContent(
     uiState: HomeUiState,
     onEvent: (HomeUiEvent) -> Unit,
     onOpenCoin: (Coin) -> Unit,
+    onTrade: (OrderSide) -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
@@ -117,6 +121,9 @@ fun HomeContent(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
+                    if (uiState.hasWallet) {
+                        NetworkChip(modifier = Modifier.padding(end = 12.dp))
+                    }
                     uiState.user?.let { user ->
                         UserAvatar(
                             initial = user.initial,
@@ -141,11 +148,60 @@ fun HomeContent(
                 bottom = innerPadding.calculateBottomPadding() + 16.dp,
             ),
         ) {
+            val portfolio = uiState.portfolio
             when {
+                portfolio != null -> portfolioItems(
+                    portfolio = portfolio,
+                    onOpenCoin = onOpenCoin,
+                    onTrade = onTrade,
+                    onWallets = { onEvent(HomeUiEvent.AddWalletClicked) },
+                )
                 uiState.hasWallet -> item(key = "portfolio_loading") { LoadingItem() }
                 else -> emptyStateItems(uiState = uiState, onEvent = onEvent, onOpenCoin = onOpenCoin)
             }
         }
+    }
+}
+
+private fun LazyListScope.portfolioItems(
+    portfolio: PortfolioUi,
+    onOpenCoin: (Coin) -> Unit,
+    onTrade: (OrderSide) -> Unit,
+    onWallets: () -> Unit,
+) {
+    item(key = "balance") {
+        BalanceHeader(portfolio = portfolio, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+    }
+    item(key = "actions") {
+        QuickActions(
+            canTrade = portfolio.canTrade,
+            onTrade = onTrade,
+            onWallets = onWallets,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+        )
+    }
+    if (portfolio.assets.isNotEmpty()) {
+        item(key = "assets_header") {
+            SectionHeader(R.string.home_assets, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 12.dp))
+        }
+        item(key = "assets") {
+            AssetsPager(assets = portfolio.assets, onOpenCoin = onOpenCoin)
+        }
+    }
+    item(key = "activity_header") {
+        SectionHeader(R.string.home_recent_activity, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 4.dp))
+    }
+    if (portfolio.activity.isEmpty()) {
+        item(key = "activity_empty") {
+            Text(
+                text = stringResource(R.string.home_no_activity),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            )
+        }
+    } else {
+        items(portfolio.activity, key = { it.id }) { activity -> ActivityRow(activity = activity) }
     }
 }
 
@@ -403,6 +459,7 @@ private fun HomeContentPreview() {
             ),
             onEvent = {},
             onOpenCoin = {},
+            onTrade = {},
         )
     }
 }

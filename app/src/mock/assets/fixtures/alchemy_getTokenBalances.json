@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "address": "{{address}}",
+    "tokenBalances": [
+      {
+        "contractAddress": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+        "tokenBalance": "0x000000000000000000000000000000000000000000000000000000000eee53a0"
+      }
+    ]
+  }
+}
