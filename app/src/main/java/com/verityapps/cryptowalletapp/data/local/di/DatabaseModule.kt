@@ -3,6 +3,7 @@ package com.verityapps.cryptowalletapp.data.local.di
 import android.content.Context
 import androidx.room.Room
 import com.verityapps.cryptowalletapp.data.local.AppDatabase
+import com.verityapps.cryptowalletapp.data.local.dao.FavoriteDao
 import com.verityapps.cryptowalletapp.data.local.dao.MarketDao
 import com.verityapps.cryptowalletapp.data.local.dao.PortfolioDao
 import com.verityapps.cryptowalletapp.data.local.dao.WalletDao
@@ -30,4 +31,7 @@ object DatabaseModule {
 
     @Provides
     fun providePortfolioDao(database: AppDatabase): PortfolioDao = database.portfolioDao()
+
+    @Provides
+    fun provideFavoriteDao(database: AppDatabase): FavoriteDao = database.favoriteDao()
 }

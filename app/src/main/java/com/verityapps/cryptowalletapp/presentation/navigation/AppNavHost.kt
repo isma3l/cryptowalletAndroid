@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.verityapps.cryptowalletapp.presentation.coindetail.CoinDetailScreen
 import com.verityapps.cryptowalletapp.presentation.home.HomeScreen
 import com.verityapps.cryptowalletapp.presentation.login.LoginScreen
 
@@ -31,7 +32,16 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             )
         }
         composable<HomeRoute> {
-            HomeScreen(onOpenCoin = {}, onTrade = {})
+            HomeScreen(
+                onOpenCoin = { coin -> navController.navigate(CoinDetailRoute(coin.name)) },
+                onTrade = {},
+            )
+        }
+        composable<CoinDetailRoute> {
+            CoinDetailScreen(
+                onBack = { navController.popBackStack() },
+                onTrade = {},
+            )
         }
     }
 }

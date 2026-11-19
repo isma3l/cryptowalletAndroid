@@ -40,6 +40,27 @@
     <string name="activity_detail">%1$s · %2$s</string>
     <string name="activity_row_description">%1$s, %2$s, %3$s, %4$s</string>
 
+    <string name="common_back">Back</string>
+
+    <string name="coin_detail_favorite">Favorite</string>
+    <string name="coin_detail_your_position">Your position</string>
+    <string name="coin_detail_holdings">Holdings</string>
+    <string name="coin_detail_value">Value</string>
+    <string name="coin_detail_average_price">Avg. buy price</string>
+    <string name="coin_detail_profit_loss">Profit / loss</string>
+    <string name="coin_detail_chart_description">Price chart for the %1$s: from %2$s to %3$s, low %4$s, high %5$s. Tap or drag to see a price.</string>
+
+    <string name="range_1d">1D</string>
+    <string name="range_1w">1W</string>
+    <string name="range_1m">1M</string>
+    <string name="range_1y">1Y</string>
+    <string name="range_all">All</string>
+    <string name="range_period_day">past day</string>
+    <string name="range_period_week">past week</string>
+    <string name="range_period_month">past month</string>
+    <string name="range_period_year">past year</string>
+    <string name="range_period_all">all time</string>
+
     <string name="market_row_description">%1$s, %2$s, %3$s, %4$s</string>
 
     <string name="demo_error">Couldn\'t start the demo account. Please try again.</string>

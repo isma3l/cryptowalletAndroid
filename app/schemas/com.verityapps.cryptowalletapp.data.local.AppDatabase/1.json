@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "32b6fa8e07613f09d6629fbc7176fd5c",
+    "identityHash": "0dcdd5bfa2ea93334c8f394861ec5952",
     "entities": [
       {
         "tableName": "prices",
@@ -331,11 +331,35 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "favorites",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`coin` TEXT NOT NULL, `addedAtMs` INTEGER NOT NULL, PRIMARY KEY(`coin`))",
+        "fields": [
+          {
+            "fieldPath": "coin",
+            "columnName": "coin",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "addedAtMs",
+            "columnName": "addedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "coin"
+          ]
+        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '32b6fa8e07613f09d6629fbc7176fd5c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0dcdd5bfa2ea93334c8f394861ec5952')"
     ]
   }
 }
