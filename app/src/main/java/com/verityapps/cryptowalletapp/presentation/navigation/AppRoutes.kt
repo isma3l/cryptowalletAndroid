@@ -15,3 +15,12 @@ data class CoinDetailRoute(val coin: String) {
         const val ARG_COIN = "coin"
     }
 }
+
+/** [coin] is null when the trade starts from Home; the screen then picks a default. */
+@Serializable
+data class TradeRoute(val side: String, val coin: String? = null) {
+    companion object {
+        const val ARG_SIDE = "side"
+        const val ARG_COIN = "coin"
+    }
+}

@@ -61,6 +61,34 @@
     <string name="range_period_year">past year</string>
     <string name="range_period_all">all time</string>
 
+    <string name="common_close">Close</string>
+
+    <string name="trade_title">Trade</string>
+    <string name="trade_you_pay">You pay</string>
+    <string name="trade_you_receive">You receive</string>
+    <string name="trade_you_buy">You buy</string>
+    <string name="trade_you_sell">You sell</string>
+    <string name="trade_usd">USD</string>
+    <string name="trade_switch_unit">Double tap to enter the amount in %1$s</string>
+    <string name="trade_cash_available">%1$s cash available</string>
+    <string name="trade_coin_available">%1$s available</string>
+    <string name="trade_choose_coin">%1$s, change coin</string>
+    <string name="trade_percent">%1$d%%</string>
+    <string name="trade_max">Max</string>
+    <string name="trade_price">1 %1$s = %2$s</string>
+    <string name="trade_fee">Fee %1$s (0.1%%)</string>
+    <string name="trade_key_delete">Delete</string>
+    <string name="trade_key_decimal">Decimal point</string>
+    <string name="trade_confirm_buy">Buy %1$s</string>
+    <string name="trade_confirm_sell">Sell %1$s</string>
+    <string name="trade_failed">Couldn\'t place the order. Please try again.</string>
+    <string name="trade_error_empty">Enter an amount</string>
+    <string name="trade_error_minimum">The minimum order is $1.00</string>
+    <string name="trade_error_cash">Not enough cash. You have %1$s.</string>
+    <string name="trade_error_holdings">You only have %1$s.</string>
+    <string name="trade_error_not_tradable">Trading is only available in the demo account.</string>
+    <string name="trade_error_price">Waiting for the latest price…</string>
+
     <string name="market_row_description">%1$s, %2$s, %3$s, %4$s</string>
 
     <string name="demo_error">Couldn\'t start the demo account. Please try again.</string>
